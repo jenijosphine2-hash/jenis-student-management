@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: jenis-student-management
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/students.db
+    disk:
+      name: student-data
+      mountPath: /var/data
+      sizeGB: 1
